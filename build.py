@@ -10,7 +10,7 @@ import shutil
 ROOT = Path(__file__).resolve().parent
 STYLES = ("styles.css", "atelier.css", "brand-polish.css")
 SCRIPTS = ("app.js", "atelier.js")
-PAGES = ("index.html", "professional-summary.html", *STYLES, *SCRIPTS)
+PAGES = ("index.html", "professional-summary.html", "resume.html", *STYLES, *SCRIPTS)
 
 
 def source(name):
