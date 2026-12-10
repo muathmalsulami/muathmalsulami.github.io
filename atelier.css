@@ -1044,37 +1044,29 @@ html[lang="en"] .hero-copy h1 {
   color: #ffcca8;
 }
 
-.scene-switch {
+.portrait-signature {
   position: absolute;
   z-index: 11;
   inset: auto var(--scene-edge) var(--scene-edge) auto;
-  display: flex;
-  direction: ltr;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid #f4e4ff36;
-  border-radius: 999px;
-  background: #171027f2;
+  width: clamp(96px, 32%, 190px);
+  height: auto;
+  color: #fff0d9;
+  filter: drop-shadow(0 2px 3px #120c21);
+  pointer-events: none;
 }
 
-.scene-switch button {
-  min-height: 42px;
-  padding-inline: clamp(9px, 1vw, 17px);
-  border-radius: 999px;
-  color: #f8edf7;
-  font: 700 0.78rem/1 var(--font-en);
-  transition:
-    color var(--motion-fast),
-    background var(--motion-fast);
-}
-
-.scene-switch button:hover {
-  background: #f9daf128;
-}
-
-.scene-switch button.is-active {
-  background: #efb8a9;
-  color: #29142f;
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-signature path {
+    stroke-dasharray: 100;
+    animation: portrait-ink 10s ease-in-out infinite;
+  }
+  .portrait-signature .signature-tail { animation-delay: .45s; }
+  @keyframes portrait-ink {
+    0% { stroke-dashoffset: 100; opacity: 0; }
+    6% { opacity: 1; }
+    24%, 82% { stroke-dashoffset: 0; opacity: 1; }
+    96%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
 }
 
 .scene-real,
