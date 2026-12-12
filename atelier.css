@@ -901,7 +901,7 @@ html[lang="en"] .hero-copy h1 {
   pointer-events: none;
   background: linear-gradient(
     0deg,
-    rgb(13 8 27 / 65%),
+    rgb(13 8 27 / 39%),
     transparent 24%,
     transparent 85%,
     rgb(13 8 27 / 32%)
@@ -1362,7 +1362,8 @@ html[lang="en"] .hero-copy h1 {
   @keyframes scene-pixel-response {
     0% { opacity:0; transform:translateY(4px) scale(.7); }
     7% { opacity:.96; transform:translateY(0) scale(1); }
-    21%,100% { opacity:0; transform:translateY(-8px) scale(.76); }
+    42% { opacity:.52; }
+    69%,100% { opacity:0; transform:translateY(-9px) scale(.76); }
   }
 }
 
@@ -1387,7 +1388,7 @@ html[lang="en"] .hero-copy h1 {
   @keyframes shoulder-pixel-drift {
     0%, 100% { opacity: 0; transform: translate(0, 2px); }
     28% { opacity: .66; }
-    64% { opacity: .32; }
+    64% { opacity: .44; }
     82% { opacity: 0; transform: translate(-14px, -17px); }
   }
 }
