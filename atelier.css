@@ -1347,22 +1347,35 @@ html[lang="en"] .hero-copy h1 {
   position:absolute; z-index:5; inset:0; width:100%; height:100%;
   pointer-events:none; fill:none; stroke:none;
 }
-.scene-signal-pulse {
-  opacity:0; stroke:#efd0ff; stroke-width:2.4; stroke-linecap:round;
-  stroke-dasharray:7 100; filter:drop-shadow(0 0 3px #c59cff);
+.scene-signal-pulse,.scene-signal-tail {
+  opacity:0; stroke-linecap:round;
 }
+.scene-signal-pulse {
+  stroke:#ffecd4; stroke-width:2.5;
+  stroke-dasharray:4 100; filter:drop-shadow(0 0 4px #ffbd95);
+}
+.scene-signal-tail {
+  stroke:#c79af9; stroke-width:5;
+  stroke-dasharray:9 100; filter:blur(2px);
+}
+.scene-code-glow { opacity:0; }
 .scene-signal-pixels rect { fill:#bd8cff; opacity:0; }
 @media (prefers-reduced-motion:no-preference) {
-  .scene-signal-pulse { animation: scene-signal-pass 6.4s linear infinite; }
+  .scene-signal-pulse,.scene-signal-tail { animation: scene-signal-pass 8s linear infinite; }
+  .scene-signal-tail { animation-delay:.13s; }
+  .scene-code-glow { animation: scene-code-response 8s ease-in-out infinite; }
   .scene-signal-pixels rect {
     transform-box:fill-box; transform-origin:center;
-    animation: scene-pixel-response 6.4s ease-out var(--beat) infinite;
+    animation: scene-pixel-response 8s ease-out var(--beat) infinite;
   }
   @keyframes scene-signal-pass {
-    0%,4% { stroke-dashoffset:7; opacity:0; }
-    9% { opacity:.76; }
-    38% { opacity:.76; }
-    45%,100% { stroke-dashoffset:-100; opacity:0; }
+    0%,4% { stroke-dashoffset:9; opacity:0; }
+    10%,53% { opacity:.95; }
+    59%,100% { stroke-dashoffset:-100; opacity:0; }
+  }
+  @keyframes scene-code-response {
+    0%,28%,48%,100% { opacity:0; }
+    36% { opacity:.76; }
   }
   @keyframes scene-pixel-response {
     0% { opacity:0; transform:translateY(4px) scale(.7); }

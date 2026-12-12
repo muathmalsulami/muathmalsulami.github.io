@@ -35,7 +35,7 @@
     <title>معاذ السلمي | Muath Alsulami</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="atelier.css?v=soft-fade" />
+    <link rel="stylesheet" href="atelier.css?v=orbit-light" />
     <link rel="stylesheet" href="brand-polish.css" />
     <script defer src="app.js?v=0e7efd8"></script>
     <script defer src="atelier.js"></script>
@@ -271,9 +271,9 @@
                   <circle cx="619" cy="356" r="20"/>
                 </g>
                 <g class="scene-signal-pixels">
-                  <rect x="568" y="315" width="10" height="10" style="--beat:2.1s"/>
-                  <rect x="584" y="366" width="10" height="10" style="--beat:2.25s"/>
-                  <rect x="613" y="349" width="12" height="12" style="--beat:2.4s"/>
+                  <rect x="568" y="315" width="10" height="10" style="--beat:3.72s"/>
+                  <rect x="584" y="366" width="10" height="10" style="--beat:3.88s"/>
+                  <rect x="613" y="349" width="12" height="12" style="--beat:4.04s"/>
                 </g>
                 <g class="shoulder-pixel-effects">
                   <rect x="142" y="157" width="17" height="17"/>
@@ -288,14 +288,19 @@
             <div class="pixel-trail" aria-hidden="true"></div>
             <div class="orbit-line" aria-hidden="true">
               <svg viewBox="0 0 800 630" preserveAspectRatio="none">
-                <path d="M-24 454C74 305 201 335 294 386S531 453 699 209" />
+                <path id="scene-signal-route" pathLength="100" d="M-24 454C74 305 201 335 294 386S531 453 699 209" />
               </svg>
             </div>
             <svg class="scene-signal" viewBox="0 0 800 630" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <path id="scene-signal-route" pathLength="100" d="M465 398C555 383 635 302 699 209"/>
+                <radialGradient id="scene-code-light">
+                  <stop stop-color="#e5acff" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#e5acff" stop-opacity="0"/>
+                </radialGradient>
               </defs>
+              <use class="scene-signal-tail" href="#scene-signal-route"/>
               <use class="scene-signal-pulse" href="#scene-signal-route"/>
+              <ellipse class="scene-code-glow" cx="388" cy="404" rx="62" ry="49" fill="url(#scene-code-light)"/>
             </svg>
             <div class="hero-pixel">
               <img
