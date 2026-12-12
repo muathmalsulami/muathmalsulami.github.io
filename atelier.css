@@ -1365,16 +1365,3 @@ html[lang="en"] .hero-copy h1 {
     21%,100% { opacity:0; transform:translateY(-8px) scale(.76); }
   }
 }
-
-/* Keep the portrait drift independent of the pointer-driven transform. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-scene[data-view="pixel"] .hero-portrait {
-    transform-origin: 58% 40%;
-    animation: vr-portrait-drift 12s ease-in-out infinite alternate;
-  }
-
-  @keyframes vr-portrait-drift {
-    from { translate: 0 0; scale: 1; }
-    to { translate: 1.1% -1.5%; scale: 1.025; }
-  }
-}
