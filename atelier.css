@@ -1343,8 +1343,8 @@ html[lang="en"] .hero-copy h1 {
   pointer-events:none; fill:none; stroke:none;
 }
 .scene-signal-pulse {
-  opacity:0; stroke:#ffe3ad; stroke-width:3; stroke-linecap:round;
-  stroke-dasharray:7 100; filter:drop-shadow(0 0 5px #d49bff);
+  opacity:0; stroke:#efd0ff; stroke-width:2.4; stroke-linecap:round;
+  stroke-dasharray:7 100; filter:drop-shadow(0 0 3px #c59cff);
 }
 .scene-signal-pixels rect { fill:#bd8cff; opacity:0; }
 @media (prefers-reduced-motion:no-preference) {
@@ -1355,8 +1355,8 @@ html[lang="en"] .hero-copy h1 {
   }
   @keyframes scene-signal-pass {
     0%,4% { stroke-dashoffset:7; opacity:0; }
-    9% { opacity:.95; }
-    38% { opacity:.95; }
+    9% { opacity:.76; }
+    38% { opacity:.76; }
     45%,100% { stroke-dashoffset:-100; opacity:0; }
   }
   @keyframes scene-pixel-response {
