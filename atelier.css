@@ -901,8 +901,9 @@ html[lang="en"] .hero-copy h1 {
   pointer-events: none;
   background: linear-gradient(
     0deg,
-    rgb(13 8 27 / 39%),
-    transparent 24%,
+    rgb(8 5 20 / 73%),
+    rgb(14 8 27 / 42%) 9%,
+    transparent 27%,
     transparent 85%,
     rgb(13 8 27 / 32%)
   );
@@ -1390,5 +1391,23 @@ html[lang="en"] .hero-copy h1 {
     28% { opacity: .66; }
     64% { opacity: .44; }
     82% { opacity: 0; transform: translate(-14px, -17px); }
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait img {
+    mask-image: linear-gradient(180deg, #000 0 57%, transparent 98%), url(#vr-edge-mask);
+    mask-composite: intersect;
+  }
+
+  .vr-edge-cutouts rect {
+    animation: vr-edge-phase 12s ease-in-out var(--offset, 0s) infinite;
+  }
+
+  @keyframes vr-edge-phase {
+    0%, 100% { opacity: .24; }
+    28% { opacity: .91; }
+    58% { opacity: .42; }
   }
 }

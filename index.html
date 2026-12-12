@@ -35,7 +35,7 @@
     <title>معاذ السلمي | Muath Alsulami</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="atelier.css?v=haram-clarity" />
+    <link rel="stylesheet" href="atelier.css?v=portrait-edge" />
     <link rel="stylesheet" href="brand-polish.css" />
     <script defer src="app.js?v=0e7efd8"></script>
     <script defer src="atelier.js"></script>
@@ -249,6 +249,17 @@
               />
               <svg class="visor-pixels" viewBox="0 0 995 891" aria-hidden="true" focusable="false">
                 <defs>
+                  <mask id="vr-edge-mask" maskContentUnits="objectBoundingBox" style="mask-type:luminance">
+                    <rect width="1" height="1" fill="white"/>
+                    <g class="vr-edge-cutouts" fill="black">
+                      <rect x=".143" y=".17" width=".022" height=".024"/>
+                      <rect x=".171" y=".201" width=".025" height=".033" style="--offset:1.4s"/>
+                      <rect x=".142" y=".252" width=".028" height=".028" style="--offset:2.8s"/>
+                      <rect x=".208" y=".341" width=".021" height=".026" style="--offset:4.2s"/>
+                      <rect x=".24" y=".428" width=".024" height=".033" style="--offset:5.6s"/>
+                      <rect x=".304" y=".504" width=".025" height=".033" style="--offset:7s"/>
+                    </g>
+                  </mask>
                   <radialGradient id="visor-pixel-backdrop">
                     <stop offset=".64" stop-color="#1b1054"/>
                     <stop offset="1" stop-color="#1b1054" stop-opacity="0"/>
