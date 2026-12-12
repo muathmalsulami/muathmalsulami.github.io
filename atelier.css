@@ -1297,3 +1297,43 @@ html[lang="en"] .hero-copy h1 {
     animation: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene[data-view="pixel"] .hero-sky::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 40% -8% -5%;
+    background: radial-gradient(ellipse at 46% 68%, #a47aeb 0%, #7957bb66 32%, transparent 66%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: makkah-horizon 14s ease-in-out infinite;
+  }
+
+  .hero-scene[data-view="pixel"] .hero-portrait::after {
+    content: "";
+    position: absolute;
+    inset: 6% 29% auto auto;
+    width: 23%;
+    aspect-ratio: 2.4;
+    background: radial-gradient(ellipse, #f5dfff 0%, #ce9fff3d 38%, transparent 72%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: visor-reflection 14s ease-in-out infinite;
+  }
+
+  html[data-theme="light"] .hero-scene[data-view="pixel"] .hero-sky::before {
+    background: radial-gradient(ellipse at 46% 68%, #e3d2ee 0%, #b29ad150 32%, transparent 66%);
+  }
+
+  @keyframes makkah-horizon {
+    0%, 100% { opacity: 0; transform: translateY(6%); }
+    40% { opacity: .46; transform: translateY(-4%); }
+    65% { opacity: .27; transform: translateY(0); }
+  }
+
+  @keyframes visor-reflection {
+    0%, 34%, 58%, 100% { opacity: 0; }
+    45% { opacity: .54; transform: translateX(5%); }
+  }
+}
