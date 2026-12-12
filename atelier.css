@@ -1428,3 +1428,29 @@ html[lang="en"] .hero-copy h1 {
     58% { opacity: .42; }
   }
 }
+
+.floating-code { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pixel .pixel-art {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      61.7% 28%, 77.3% 28%, 77.3% 48.2%, 61.7% 48.2%, 61.7% 28%, 0 0);
+  }
+
+  .floating-code {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: code-float 10s ease-in-out infinite;
+  }
+
+  .hero-pixel .floating-code-art {
+    display: block;
+    clip-path: inset(28% 22.7% 51.8% 61.7%);
+  }
+
+  @keyframes code-float {
+    0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 3px #be82ff66); }
+    50% { transform: translateY(-2.5%); filter: drop-shadow(0 0 9px #dba5ffb3); }
+  }
+}
