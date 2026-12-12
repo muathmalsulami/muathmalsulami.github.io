@@ -1375,3 +1375,19 @@ html[lang="en"] .hero-copy h1 {
   stroke: none;
   pointer-events: none;
 }
+
+.shoulder-pixel-effects rect {
+  fill: #bd91f5;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shoulder-pixel-effects rect {
+    animation: shoulder-pixel-drift 11s ease-in-out var(--delay, 0s) infinite;
+  }
+  @keyframes shoulder-pixel-drift {
+    0%, 100% { opacity: 0; transform: translate(0, 2px); }
+    28% { opacity: .66; }
+    64% { opacity: .32; }
+    82% { opacity: 0; transform: translate(-14px, -17px); }
+  }
+}
