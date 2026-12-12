@@ -1429,11 +1429,34 @@ html[lang="en"] .hero-copy h1 {
   }
 }
 
-.floating-code { display: none; }
+.floating-code,.code-satellites { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-pixel .pixel-art {
-    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-      61.7% 28%, 77.3% 28%, 77.3% 48.2%, 61.7% 48.2%, 61.7% 28%, 0 0);
+    mask-image: url(#code-satellite-mask);
+  }
+
+  .code-satellites {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    fill: #c68df6;
+    stroke: none;
+  }
+
+  .code-satellites > rect {
+    animation: code-pixel-drift 12s ease-in-out var(--pixel-delay) infinite;
+  }
+
+  .code-satellites > rect:nth-of-type(3n) { fill: #edb99a; }
+
+  @keyframes code-pixel-drift {
+    0%, 100% { opacity: .33; transform: translate(0, 3px); }
+    30% { opacity: .86; }
+    58% { opacity: .65; transform: translate(8px, -11px); }
+    82% { opacity: .2; transform: translate(-4px, -5px); }
   }
 
   .floating-code {
