@@ -36,7 +36,7 @@ def build_standalone(output):
     for name in STYLES:
         css = replace_assets(source(name), assets)
         document = re.sub(
-            r'<link\s+rel="stylesheet"\s+href="' + re.escape(name) + r'"\s*/?>',
+            r'<link\s+rel="stylesheet"\s+href="' + re.escape(name) + r'(?:\?[^"]*)?"\s*/?>',
             lambda _: f"<style>\n{css}\n</style>", document,
         )
     for name in SCRIPTS:
