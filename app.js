@@ -341,7 +341,7 @@ const projects = [
     ],
     tags: ["Git", "GitHub", "HTML", "Web"],
     links: [
-      ["live", "https://muathmalsulami.github.io/learn-git-with-pathy/"],
+      ["live", "https://muathmalsulami.github.io/#home"],
       ["repo", "https://github.com/muathmalsulami/learn-git-with-pathy/"],
     ],
   },
