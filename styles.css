@@ -412,9 +412,12 @@ svg {
 
 .brand-symbol svg {
   width: 42px;
-  stroke-width: 4.4;
   filter: drop-shadow(0 0 11px rgba(226, 158, 255, 0.23));
 }
+
+.brand-symbol .brand-point { fill: #ffc597; }
+
+html[data-theme="light"] .brand-symbol .brand-point { fill: #995522; }
 
 html[data-theme="light"] .brand-symbol {
   color: #532e71;
