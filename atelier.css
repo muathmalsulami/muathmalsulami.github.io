@@ -919,21 +919,21 @@ html[lang="en"] .hero-copy h1 {
 
 .hero-sky {
   inset: 0;
-  opacity: 0.83;
+  opacity: 0.96;
 }
 
 .hero-sky img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 68%;
+  object-position: 18% bottom;
 }
 
 .hero-sky::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #180d2a95, #1c0c3260);
+  background: linear-gradient(180deg, #180d2a95 28%, #1c0c3238 70%, #1c0c320a 100%);
 }
 
 .hero-orb {
