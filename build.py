@@ -41,7 +41,7 @@ def build_standalone(output):
         )
     for name in SCRIPTS:
         document = re.sub(
-            r'<script\s+defer\s+src="' + re.escape(name) + r'"\s*>\s*</script>',
+            r'<script\s+defer\s+src="' + re.escape(name) + r'(?:\?[^"]*)?"\s*>\s*</script>',
             "", document,
         )
     brand = "https://github.com/simple-icons/simple-icons"
