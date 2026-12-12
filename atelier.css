@@ -1384,13 +1384,13 @@ html[lang="en"] .hero-copy h1 {
 }
 @media (prefers-reduced-motion: no-preference) {
   .shoulder-pixel-effects rect {
-    animation: shoulder-pixel-drift 11s ease-in-out var(--delay, 0s) infinite;
+    animation: shoulder-pixel-drift 16s ease-in-out var(--delay, 0s) infinite;
   }
   @keyframes shoulder-pixel-drift {
     0%, 100% { opacity: 0; transform: translate(0, 2px); }
-    28% { opacity: .66; }
-    64% { opacity: .44; }
-    82% { opacity: 0; transform: translate(-14px, -17px); }
+    19% { opacity: .90; }
+    57% { opacity: .63; transform: translate(-23px, -11px); }
+    84%, 100% { opacity: 0; transform: translate(-39px, -21px); }
   }
 }
 
@@ -1402,7 +1402,7 @@ html[lang="en"] .hero-copy h1 {
   }
 
   .vr-edge-cutouts rect {
-    animation: vr-edge-phase 12s ease-in-out var(--offset, 0s) infinite;
+    animation: vr-edge-phase 16s ease-in-out var(--offset, 0s) infinite;
   }
 
   @keyframes vr-edge-phase {
