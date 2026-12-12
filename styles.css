@@ -412,10 +412,36 @@ svg {
 
 .brand-symbol svg {
   width: 42px;
+  fill: currentColor;
+  stroke: none;
   filter: drop-shadow(0 0 11px rgba(226, 158, 255, 0.23));
 }
 
 .brand-symbol .brand-point { fill: #ffc597; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-symbol path:first-child {
+    clip-path: inset(0);
+    animation: brand-ridge-in .75s ease-out both;
+  }
+
+  .brand-symbol .brand-point {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: brand-point-in .6s .48s ease-out both;
+  }
+
+  @keyframes brand-ridge-in {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes brand-point-in {
+    0% { opacity: 0; transform: scale(.65); }
+    60% { opacity: 1; transform: scale(1.22); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
 
 html[data-theme="light"] .brand-symbol .brand-point { fill: #995522; }
 
