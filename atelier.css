@@ -1365,3 +1365,13 @@ html[lang="en"] .hero-copy h1 {
     21%,100% { opacity:0; transform:translateY(-8px) scale(.76); }
   }
 }
+
+.visor-pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
