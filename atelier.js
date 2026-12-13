@@ -510,13 +510,15 @@
     query.value = "";
     selected = 0;
     renderCommands();
+    closeMobileNav();
     dialog.showModal();
-    query.focus();
+    header.expand();
+    query.focus({ preventScroll: true });
   }
 
   function closePalette() {
     const dialog = $("#commandPalette");
-    if (dialog.open) dialog.close();
+    if (dialog.open) header.fold();
   }
   function updateTranslations() {
     const l = lex[language()];
@@ -548,7 +550,272 @@
     setDemo(modeState.mode, modeState.signal);
     if ($("#commandPalette")?.open) renderCommands($("#commandQuery").value);
   }
+  let header;
+  function setupHeader() {
+    const $ = (s) => document.querySelector(s),
+      reduce = matchMedia("(prefers-reduced-motion:reduce)"),
+      bar = $(".header-controls"),
+      dialog = $("#commandPalette"),
+      shell = dialog.querySelector(".command-shell");
+
+    const track = $(".desktop-nav");
+    const pill = document.createElement("i");
+    pill.className = "cursor";
+    pill.setAttribute("aria-hidden", "true");
+    track.append(pill);
+    track.classList.add("silk-nav");
+    let over = null,
+      target = null,
+      release;
+    const update = () => {
+      const el =
+        target ||
+        over ||
+        track.querySelector(
+          "[aria-current],[aria-pressed=true],[aria-selected=true]",
+        );
+      if (!el || !el.offsetWidth) {
+        pill.style.opacity = 0;
+        return;
+      }
+      const b = el.getBoundingClientRect(),
+        r = track.getBoundingClientRect();
+      Object.assign(pill.style, {
+        opacity: 1,
+        transform:
+          "translate(" +
+          (b.left - r.left - track.clientLeft + track.scrollLeft) +
+          "px," +
+          (b.top - r.top - track.clientTop) +
+          "px)",
+        width: b.width + "px",
+        height: b.height + "px",
+      });
+    };
+    for (const el of track.querySelectorAll("a,button")) {
+      el.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") {
+          over = el;
+          update();
+        }
+      });
+      el.addEventListener("focus", () => {
+        if (el.matches(":focus-visible")) {
+          over = el;
+          update();
+        }
+      });
+    }
+    const reset = () => {
+      over = null;
+      update();
+    };
+    track.addEventListener("pointerleave", reset);
+    track.addEventListener("focusout", reset);
+    track.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) {
+        reset();
+        return;
+      }
+      target = link;
+      over = null;
+      update();
+      clearTimeout(release);
+      release = setTimeout(() => {
+        target = null;
+        update();
+      }, 950);
+    });
+
+    const unlock = () => {
+      target = null;
+      reset();
+    };
+    window.addEventListener("scroll", reset, { passive: true });
+    window.addEventListener("wheel", unlock, { passive: true });
+    window.addEventListener("touchstart", unlock, { passive: true });
+    window.addEventListener("scrollend", unlock);
+    new MutationObserver(unlock).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["dir"],
+    });
+    new MutationObserver(update).observe(track, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["aria-current", "aria-pressed", "aria-selected"],
+    });
+    const ro = new ResizeObserver(update);
+    ro.observe(track);
+    track.querySelectorAll("a,button").forEach((b) => ro.observe(b));
+    document.fonts.ready.then(() => {
+      update();
+      requestAnimationFrame(() => track.classList.add("ready"));
+    });
+    const tip = document.createElement("div");
+    tip.id = "hint";
+    tip.setAttribute("aria-hidden", "true");
+    document.body.append(tip);
+    const hide = () => tip.classList.remove("live");
+    let timer;
+    function show(el) {
+      clearTimeout(timer);
+      if (dialog.open || matchMedia("(hover:none)").matches) return;
+      const shortcut = $(".command-shortcut").textContent;
+      const ar = document.documentElement.lang === "ar",
+        dark = document.documentElement.dataset.theme === "dark";
+      const labels = {
+        languageSwitch: ["التبديل للإنجليزية", "Switch to Arabic"],
+        commandLaunch: ["بحث سريع · " + shortcut, "Search · " + shortcut],
+        themeToggle: dark
+          ? ["المظهر الفاتح", "Light mode"]
+          : ["المظهر الداكن", "Dark mode"],
+        menuToggle: ["القائمة", "Menu"],
+      };
+      const span = document.createElement("span");
+      span.textContent = labels[el.id][ar ? 0 : 1];
+      const b = el.getBoundingClientRect();
+      const measure = tip.cloneNode(false);
+      measure.removeAttribute("id");
+      measure.className = "hint-measure";
+      measure.append(span);
+      document.body.append(measure);
+      const w = measure.offsetWidth;
+      measure.remove();
+      const x = Math.max(
+          6,
+          Math.min(innerWidth - w - 6, b.left + b.width / 2 - w / 2),
+        ),
+        dir = x >= tip.getBoundingClientRect().left ? 1 : -1;
+      const old = tip.lastElementChild;
+      if (old && tip.classList.contains("live") && !reduce.matches)
+        old.animate(
+          [
+            { opacity: 1 },
+            { opacity: 0, transform: "translateX(" + -dir * 18 + "px)" },
+          ],
+          { duration: 125, fill: "both" },
+        ).onfinish = () => old.remove();
+      else tip.replaceChildren();
+      tip.append(span);
+      tip.style.width = w + "px";
+      tip.style.transform =
+        "translate(" +
+        x +
+        "px," +
+        (bar.closest(".header-inner").getBoundingClientRect().bottom + 6) +
+        "px)";
+      if (!reduce.matches)
+        span.animate(
+          [
+            { opacity: 0, transform: "translateX(" + dir * 20 + "px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 235, easing: "ease-out" },
+        );
+      tip.getBoundingClientRect();
+      tip.classList.add("live");
+    }
+    bar.querySelectorAll("button").forEach((el) => {
+      el.removeAttribute("title");
+      el.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") show(el);
+      });
+      el.addEventListener("focus", () => {
+        if (el.matches(":focus-visible")) show(el);
+      });
+      el.addEventListener("blur", hide);
+      el.addEventListener("click", hide);
+    });
+    bar.addEventListener("pointerleave", () => (timer = setTimeout(hide, 100)));
+    window.addEventListener("scroll", () => { if (!bar.matches(":hover")) hide(); }, { passive: true });
+    window.addEventListener("resize", hide);
+    let motion, fade;
+    function morph(closing) {
+      const r = bar.getBoundingClientRect(),
+        d = dialog.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - d.left - d.width / 2,
+        dy = r.top + r.height / 2 - d.top - d.height / 2;
+      const crop =
+        "inset(" +
+        Math.max(0, (d.height - r.height) / 2) +
+        "px " +
+        Math.max(0, (d.width - r.width) / 2) +
+        "px round 24px)";
+      const frames = [
+        { transform: "translate(" + dx + "px," + dy + "px)", clipPath: crop },
+        { transform: "translate(0,0)", clipPath: "inset(0px 0px round 22px)" },
+      ];
+      const opts = {
+        duration: closing ? 310 : 480,
+        easing: "cubic-bezier(.25,.85,.22,1)",
+        fill: "both",
+      };
+      motion = dialog.animate(closing ? frames.reverse() : frames, opts);
+      fade = shell.animate(
+        closing
+          ? [{ opacity: 1 }, { opacity: 0, offset: 0.55 }, { opacity: 0 }]
+          : [{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1 }],
+        opts,
+      );
+      motion.onfinish = () => {
+        if (closing) dialog.close();
+        motion.cancel();
+        fade.cancel();
+      };
+    }
+    const expand = () => {
+      hide();
+      if (!reduce.matches) morph(false);
+    };
+    const fold = () => {
+      if (dialog.classList.contains("closing")) return;
+      if (reduce.matches) {
+        dialog.close();
+        return;
+      }
+      dialog.classList.add("closing");
+      if (motion?.playState === "running") {
+        motion.reverse();
+        fade.reverse();
+        motion.onfinish = () => dialog.close();
+      } else morph(true);
+    };
+    dialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      fold();
+    });
+    dialog.addEventListener("close", () => {
+      motion?.cancel();
+      fade?.cancel();
+      dialog.classList.remove("closing");
+      hide();
+    });
+    document.querySelector("#commandQuery").addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !e.isComposing) {
+        e.preventDefault();
+        e.stopPropagation();
+        fold();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hide();
+    });
+    const dismissMenu = () => {
+      if (!$("#mobileNav").hidden) closeMobileNav();
+    };
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest("#menuToggle,#mobileNav")) dismissMenu();
+    });
+    document.addEventListener("focusin", (e) => {
+      if (!e.target.closest(".site-header")) dismissMenu();
+    });
+    return { expand, fold };
+  }
   function init() {
+    header = setupHeader();
     document.addEventListener("portfolio:lab", (event) =>
       setDemo(event.detail, "steady"),
     );
