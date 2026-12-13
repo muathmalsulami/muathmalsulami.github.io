@@ -64,7 +64,7 @@ const translations = {
     professionalSummary: "ملخصي المهني",
     location: "مكة المكرمة، السعودية",
     railOne: "بكالوريوس الذكاء الاصطناعي",
-    railOneSub: "جامعة أم القرى · 2026 · 3.54/4",
+    railOneSub: "جامعة أم القرى · 2026",
     railTwo: "تجربة عملية في المراقبة",
     railTwoSub: "المركز الوطني للأرصاد · 2025",
     railThree: "مشاريع وتكامل برمجي",
@@ -85,11 +85,11 @@ const translations = {
     openCase: "افتح دراسة الحالة",
     atlasTitle: "أطلس المشاريع",
     atlasIntro: "تجارب ومشاريع قيد التطوير وأبحاث في مراحلها الأولى.",
-    atlasCountLabel: "مشروعًا وتجربة وفكرة",
+    atlasCountLabel: "عدد النتائج",
     filterAll: "الكل",
     filterDone: "منجز",
     filterActive: "جارٍ",
-    filterConcept: "بحث / فكرة",
+    filterConcept: "فكرة / بحث",
     filterPaused: "متوقف",
     atlasFootnote:
       "الحالة تعكس آخر ما وثقته من أعمالي. لا تعني كلمة «بحث» أن النظام قد نُفذ أو اختُبر ميدانيًا.",
@@ -108,8 +108,7 @@ const translations = {
       "شعارات الشركات المعروضة للتعرّف على أدواتها فقط؛ المهارات العامة لها رسوم توضيحية مستقلة.",
     brandSources: "المصادر والتراخيص ↗",
     aboutTitle: "من مكة إلى تطوير البرمجيات",
-    aboutBody:
-      "أنا خريج الذكاء الاصطناعي من جامعة أم القرى، شغوف ببناء البرمجيات واستكشاف ما يجعل النظام مفيدًا وموثوقًا. ساهمت في واجهات مشروع Numoo وتكامل Flask، وخضت تدريبًا عمليًا في تقنيات مراقبة الأنظمة بالمركز الوطني للأرصاد. وأحوّل الأفكار البحثية إلى خطط وتجارب يمكن اختبارها بدل الاكتفاء بوصفها.",
+    aboutBody: "درست الذكاء الاصطناعي في جامعة أم القرى بمكة. في مشروع نمو، بنيت واجهات التطبيق وربطتها بنماذج الفريق عبر Flask. وفي تدريبي بالمركز الوطني للأرصاد في جدة، تعلّمت كيف أقرأ المقاييس والسجلات لفهم سلوك الخدمات.",
     factGrad: "التخرج · مرتبة الشرف الثانية",
     factGpa: "المعدل الجامعي",
     factNcm: "تدريب الأرصاد · أبريل–يوليو",
@@ -117,8 +116,7 @@ const translations = {
     journeyTitle: "الدراسة والتدريب والمشاريع",
     journeyIntro: "محطات من جامعة أم القرى إلى المشاريع والتجارب الحالية.",
     contactTitle: "لنتواصل",
-    contactBody:
-      "مهتم بالتعاون في تطوير البرمجيات وتكامل الذكاء الاصطناعي، وأرحب بالفرص المهنية والنقاشات التي تحوّل الأفكار إلى أعمال قابلة للاختبار.",
+    contactBody: "أبحث عن فرص للخريجين في هندسة البرمجيات والذكاء الاصطناعي التطبيقي. إذا لفتك أحد مشاريعي، يسعدني أن نتحدث عن تفاصيله وما يمكن أن نبنيه معًا.",
     contactLinkedin: "تواصل معي عبر LinkedIn",
     backToTop: "العودة للأعلى ↑",
     modalRoleLabel: "مساهمتي",
@@ -193,7 +191,7 @@ const translations = {
     professionalSummary: "Professional summary",
     location: "Makkah, Saudi Arabia",
     railOne: "B.Sc. Artificial Intelligence",
-    railOneSub: "Umm Al-Qura University · 2026 · 3.54/4",
+    railOneSub: "Umm Al-Qura University · 2026",
     railTwo: "Hands-on monitoring experience",
     railTwoSub: "National Center for Meteorology · 2025",
     railThree: "Software and integration",
@@ -214,7 +212,7 @@ const translations = {
     openCase: "View case study",
     atlasTitle: "Project atlas",
     atlasIntro: "Work in progress, early research, and concept proposals.",
-    atlasCountLabel: "projects, experiments & concepts",
+    atlasCountLabel: "Results",
     filterAll: "All",
     filterDone: "Completed",
     filterActive: "In progress",
@@ -238,8 +236,7 @@ const translations = {
       "Company marks identify the tools only; general skills use independent illustrative symbols.",
     brandSources: "Sources & trademarks ↗",
     aboutTitle: "From Makkah to software development",
-    aboutBody:
-      "I graduated in Artificial Intelligence from Umm Al-Qura University and enjoy building software and understanding what makes systems useful and dependable. I contributed to the Numoo interface and Flask integration, gained hands-on observability experience at the National Center for Meteorology, and now work to turn research ideas into testable plans and experiments.",
+    aboutBody: "I studied artificial intelligence at Umm Al-Qura University in Makkah. For Numoo, I built the app interfaces and a Flask API for our team’s models. At the National Center for Meteorology in Jeddah, I learned to investigate service behavior through metrics and logs.",
     factGrad: "Graduated · Second Class Honors",
     factGpa: "GPA",
     factNcm: "NCM internship · April–July",
@@ -248,8 +245,7 @@ const translations = {
     journeyIntro:
       "Milestones from Umm Al-Qura University to current projects and experiments.",
     contactTitle: "Get in touch",
-    contactBody:
-      "I welcome opportunities and thoughtful conversations around software development, AI integration, and turning ideas into practical, testable solutions.",
+    contactBody: "I’m open to graduate roles in software engineering and applied AI. If a project caught your eye, I’d be happy to talk through how it works and what we could build together.",
     contactLinkedin: "Connect on LinkedIn",
     backToTop: "Back to top ↑",
     modalRoleLabel: "My contribution",
@@ -880,6 +876,7 @@ const esc = (s) =>
       ],
   );
 function renderProjects() {
+  document.querySelector(".filter-buttons").setAttribute("aria-label",lang==="ar"?"تصفية المشاريع":"Filter projects");
   const filtered = projects.filter(
     (p) =>
       p.state !== "complete" &&

@@ -569,3 +569,104 @@
     draw(0);
   });
 })();
+
+document.addEventListener('DOMContentLoaded',()=>{
+const root=document.querySelector('#journey'),frame=document.createElement('div');
+frame.className='ridge';root.append(frame);
+frame.innerHTML='<div class="skyline"><canvas aria-hidden="true"></canvas><div class="stops"><i class="trail"></i></div></div><div class="chapter"><span></span><section id="journeyDetail" aria-live="polite"></section><button></button></div>';
+const canvas=frame.querySelector('canvas'),ctx=canvas.getContext('2d'),nav=frame.querySelector('.stops'),detail=frame.querySelector('section'),next=frame.querySelector('.chapter button'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let current=0,en=0;
+function sky(){
+let w=canvas.width=Math.round(canvas.clientWidth*160/canvas.clientHeight),h=canvas.height=160,seed=567;
+const r=()=> (seed=seed*16807%2147483647)/2147483647;
+const rect=(x,y,a,b,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))};
+const gradient=ctx.createLinearGradient(0,0,0,116);
+['#17102f','#49306c','#b06890','#ffc495'].forEach((c,i)=>gradient.addColorStop(i/3,c));rect(0,0,w,h,gradient);
+for(let i=0;i<w*.48;i++)rect(r()*w,r()*67,1,1,'#f7dcff88');
+let x=Math.round(w*.29);
+for(let i=5;i>=0;i--){ctx.fillStyle=i?'#ffdcac0b':'#ffdbac';ctx.beginPath();ctx.arc(x,61,15+5*i,0,7);ctx.fill()}
+for(let j=0;j<3;j++){let noise=0;for(let i=0;i<w;i++){noise=noise*.93+r()*3-1.5;let y=72+j*15+Math.sin(i*.042+j)*8+Math.sin(i*.108+j)*3+noise;rect(i,y,1,145,['#74446b','#50335f','#291d47'][j])}}
+for(let i=0;i<w;i+=4){let y=91+r()*17;rect(i,y,5,50,'#251b3b');for(let j=0;j<6;j++)if(r()<.6)rect(i+r()*4,y+3+j*4,1,1,'#ffc990')}
+x=Math.floor(w*.67);
+const dark='#211937';for(let i=-3;i<=3;i++){let y=67+Math.abs(i)*6;rect(x+i*12-6,y,12,112-y,dark);for(let j=0;j<3;j++)rect(x+i*12-4+j*3,y+2,1,105-y,'#76516c')}
+rect(x-9,43,19,59,dark);rect(x-10,59,21,2,'#d69a76');rect(x-10,41,21,2,'#d69a76');
+for(let i=0;i<10;i++)rect(x-i,31+i,2*i+1,1,dark);
+rect(x,15,1,18,'#efbd87');rect(x-1,22,3,10,dark);
+ctx.strokeStyle='#ffcb89';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,14,3,-.6,3.9);ctx.stroke();
+ctx.fillStyle='#ffdda0';ctx.beginPath();ctx.arc(x+.5,51,7,0,7);ctx.fill();ctx.strokeStyle=dark;ctx.beginPath();ctx.moveTo(x-3,49);ctx.lineTo(x,51);ctx.lineTo(x+4,47);ctx.stroke();
+for(let i=-6;i<=6;i+=3)rect(x+i,63,1,32,'#936178');
+for(let i=0;i<w;i++)rect(i,112+6*Math.sin(i*.06)+r()*4,1,50,'#171229')
+}
+new ResizeObserver(sky).observe(canvas);sky();
+const entries=[
+['الجامعة','Study','جامعة أم القرى · مكة','Umm Al-Qura University · Makkah','بدأت دراسة الذكاء الاصطناعي في جامعة أم القرى. تعرّفت خلال الدراسة على البرمجة وتحليل البيانات، ثم جمعت بينهما في مشروع التخرج.','I studied artificial intelligence, programming and data analysis at Umm Al-Qura University.'],
+['التدريب','Co-op','المركز الوطني للأرصاد · جدة','National Center for Meteorology · Jeddah','من أبريل إلى يوليو 2025، تدربت على مراقبة الخدمات داخل الحاويات. استخدمت Grafana لقراءة المقاييس من Prometheus والسجلات من Loki.','From April to July 2025, I worked with containerized services and explored Prometheus metrics and Loki logs in Grafana.'],
+['التخرّج','Degree','بكالوريوس الذكاء الاصطناعي بمرتبة الشرف الثانية','AI degree · Second Class Honors','تخرّجت في 28 يونيو 2026. في مشروع «نمو» طوّرت واجهات التطبيق وربطتها عبر Flask بنماذج توقّع اتجاه الأسهم التي درّبها زملائي.','I graduated on June 28, 2026. For Numoo, I built the UI and Flask API for my teammates’ forecasting models.'],
+['باثي','Pathy','من الفروع إلى النشر','From branches to deployment','طبّقت دورة العمل باستخدام Git وGitHub في مشروع باثي، من إنشاء الفروع ومراجعة التغييرات إلى نشر الموقع.','I used Git and GitHub to take Pathy from feature branches through review to a published site.'],
+['التطوير','Focus','ما أعمل عليه الآن','What I’m working on','أطوّر هذا الموقع بالعربية والإنجليزية وأحوّل تجاربي في ربط النماذج ومراقبة الأنظمة إلى أمثلة تفاعلية يمكنك تجربتها.','I’m building bilingual demos of model integration and service monitoring for this portfolio.']
+];
+function show(i){
+current=i;const a=entries[i];nav.firstChild.style.transform='scaleX('+(i/4)+')';
+nav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+frame.querySelector('.chapter span').textContent='0'+(i+1)+' / 05';
+Array.from(detail.children).forEach((el,k)=>{el.setAttribute('aria-hidden',k!==i);el.style.visibility=k===i?'visible':'hidden'});
+next.textContent=i===4?(en?'Back to start':'العودة للبداية'):(en?'Next milestone →':'المحطة التالية ←');
+detail.getAnimations().forEach(a=>a.cancel());if(!reduce.matches)detail.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
+}
+function refresh(){
+en=+(document.documentElement.lang==='en');root.querySelector('h2').textContent=en?'My journey':'مسيرتي المهنية';
+root.querySelector('.section-head p').textContent=en?'Explore five milestones, starting in Makkah.':'اختر محطة من رحلتي التي بدأت في مكة.';
+detail.innerHTML=entries.map(a=>'<div><h3>'+a[2+en]+'</h3><p>'+a[4+en]+'</p></div>').join('');
+entries.forEach((a,i)=>{let b=nav.children[i+1]||document.createElement('button');b.innerHTML='<strong>'+(['2022','2025','2026','2026',en?'Now':'الآن'][i])+'</strong><i></i><small>'+a[en]+'</small>';b.onclick=()=>show(i);b.setAttribute('aria-controls','journeyDetail');if(!b.parentNode)nav.append(b)});show(current)}
+nav.addEventListener('keydown',e=>{
+let k=current;
+if(e.key==='Home')k=0;else if(e.key==='End')k=4;
+else if(['ArrowLeft','ArrowRight'].includes(e.key))k=(current+5+((e.key==='ArrowRight')===Boolean(en)?1:-1))%5;
+else return;
+e.preventDefault();show(k);nav.children[k+1].focus({preventScroll:true})
+});
+next.onclick=()=>show((current+1)%5);new MutationObserver(refresh).observe(document.querySelector('#journeyTrack'),{childList:true});refresh();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s),root=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)'),en=()=>root.lang==='en';
+const wash=document.createElement('div');wash.className='evening';wash.ariaHidden='true';document.body.prepend(wash);
+const zone=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)wash.dataset.zone=e.target.id},{rootMargin:'-39% 0px -39% 0px'});
+document.querySelectorAll('main>section').forEach(s=>zone.observe(s));
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in-shot',e.isIntersecting)),{threshold:.12});
+for(const sel of ['.about-image','.contact-panel']){
+const host=$(sel),sig=$('.portrait-signature').cloneNode(true);sig.setAttribute('class','ink-name');host.append(sig);reveal.observe(host)
+}
+const stars=document.createElement('div');stars.className='window-lights';stars.ariaHidden='true';
+for(let i=0;i<32;i++){const s=document.createElement('i');s.style.cssText='left:'+((i*37+5)%99)+'%;top:'+(i%3?58+(i*7%9):10+(i*11%24))+'%;animation-delay:-'+i*.61+'s';stars.append(s)}
+$('.skyline').prepend(stars);reveal.observe($('.skyline'));
+const lab=$('#proofLab'),flow=document.createElement('div'),run=document.createElement('button');
+flow.className='request-line';flow.dir='ltr';flow.ariaHidden='true';$('.console-graph').after(flow);
+run.className='run-demo';run.type='button';$('#scenarioControls').after(run);
+let timer=0,auto=false,runningMode='';
+function refresh(){
+ const integrate=lab.dataset.lab==='integrate',i=['steady','surge','recover'].indexOf(lab.dataset.signal);
+ lab.querySelectorAll('.scenario-controls button').forEach((el,k)=>{el.classList.toggle('active',k===i);el.setAttribute('aria-pressed',k===i)});
+ run.textContent=timer?(en()?'Stop demo':'إيقاف العرض'):(en()?integrate?'Trace one request →':'Play the incident →':integrate?'تتبّع طلبًا واحدًا ←':'شغّل سيناريو الضغط ←');
+ flow.innerHTML=['UI','Flask','Model','UI'].map((t,k)=>'<span class="'+([0,1,1,2][k]===i?'lit':'')+'">'+t+'</span>').join('<i></i>');
+ const copy=integrate?[
+ ['تتحقق الواجهة من المدخلات وتجهّز الطلب.','The interface validates the input and prepares the request.'],
+ ['يمرّر Flask الطلب إلى المكوّن الذي طوّره الفريق ويستقبل النتيجة.','Flask calls the team’s model component and receives its result.'],
+ ['تعرض الواجهة النتيجة. هذا شرح للمسار ولا يُشغّل نموذجًا فعليًا.','The interface displays the result. This demo does not run a model.']
+ ]:[
+ ['هذه نقطة المقارنة. راقب كيف يتغير المؤشر عند رفع الحمل.','This is the baseline. Raise the load to compare the signal.'],
+ ['ارتفع المؤشر. نراجع السجلات في الفترة نفسها قبل تحديد السبب.','The signal rose. Check logs from the same time window before attributing a cause.'],
+ ['انخفض المؤشر. قارنه بخط الأساس وتحقق من استقرار الخدمة.','The signal fell. Compare it with the baseline and check that the service stays stable.']
+ ];
+ $('#labLesson').textContent=copy[i][+en()];
+ $('.proof-case-link').textContent=en()?(integrate?'Numoo case study ↗':'NCM case study ↗'):(integrate?'دراسة حالة نمو ↗':'دراسة تدريب الأرصاد ↗');
+}
+function stop(){clearTimeout(timer);timer=0;refresh()}
+function step(i){runningMode=lab.dataset.lab;auto=true;lab.querySelectorAll('[data-signal]')[i].click();auto=false;timer=setTimeout(()=>i===2?stop():step(i+1),3300);refresh()}
+run.onclick=()=>timer?stop():step(0);
+lab.addEventListener('click',e=>{if(!auto&&e.target.closest('button[data-signal],button[data-lab-mode]'))stop()},true);
+$('.proof-case-link').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopImmediatePropagation();stop();openCase(lab.dataset.lab==='integrate'?'numoo':'ncm',e.currentTarget)},true);
+new MutationObserver(()=>{if(timer&&lab.dataset.lab!==runningMode)stop();else refresh()}).observe(lab,{attributes:true,attributeFilter:['data-lab','data-signal']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+new IntersectionObserver(([e])=>{if(!e.isIntersecting&&timer)stop()}).observe(lab);
+refresh();
+});
