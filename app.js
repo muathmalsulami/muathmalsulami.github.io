@@ -1153,6 +1153,7 @@ function openCase(id, opener) {
     get("modalLinks").appendChild(note);
   }
   get("projectDialog").showModal();
+  window.presentStudy?.(id, opener);
   get("dialogClose").focus();
 }
 document.addEventListener("portfolio:case", (event) =>

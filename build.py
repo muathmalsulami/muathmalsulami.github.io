@@ -8,8 +8,8 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent
-STYLES = ("styles.css", "atelier.css", "brand-polish.css")
-SCRIPTS = ("app.js", "atelier.js")
+STYLES = ("styles.css", "atelier.css", "brand-polish.css", "projects.css")
+SCRIPTS = ("projects.js", "app.js", "atelier.js")
 PAGES = ("index.html", "professional-summary.html", "resume.html", *STYLES, *SCRIPTS)
 
 
@@ -64,7 +64,7 @@ document.querySelectorAll('a[href="professional-summary.html"]').forEach(link =>
  }});
 }});
 """
-    scripts = "\n".join(f"<script>\n{script}\n</script>" for script in (app, source("atelier.js"), summary_script))
+    scripts = "\n".join(f"<script>\n{script}\n</script>" for script in (source("projects.js"), app, source("atelier.js"), summary_script))
     license_files = sorted((ROOT / "assets").rglob("*.txt"))
     notices = "\n\n".join(f"{path.name}\n{path.read_text(encoding='utf-8')}" for path in license_files)
     document = document.replace("</body>", scripts + "\n<!-- Third-party notices\n" + notices + "\n-->\n</body>", 1)

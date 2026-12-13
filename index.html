@@ -37,7 +37,9 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="atelier.css?v=silk-nav1" />
     <link rel="stylesheet" href="brand-polish.css" />
-    <script defer src="app.js?v=0e7efd8"></script>
+    <link rel="stylesheet" href="projects.css" />
+    <script defer src="projects.js"></script>
+    <script defer src="app.js?v=work-v1"></script>
     <script defer src="atelier.js?v=silk-nav1"></script>
   </head>
   <body>
@@ -426,98 +428,24 @@
           <div>
             <h2 id="featuredTitle" data-i18n="featuredTitle">أعمال مختارة</h2>
           </div>
-          <p data-i18n="featuredIntro">
-            مشروع تخرج جماعي، وتدريب في مراقبة الأنظمة، وموقع تعليمي منشور.
-          </p>
+          <p><span class="pair"><span lang="ar">من ربط نماذج الذكاء الاصطناعي بالتطبيقات إلى مراقبة الخدمات ونشر الويب.</span><span lang="en">AI integration, service observability and web publishing.</span></span></p>
         </div>
-        <div class="work-dossier">
-          <article class="work-lead reveal" aria-labelledby="numoo-heading">
-            <div class="work-intro">
-              <p class="work-kicker" data-i18n="numooContext">
-                مشروع تخرج جماعي · 2026
-              </p>
-              <h3 id="numoo-heading" lang="en">Numoo</h3>
-              <p data-i18n="numooFeatured">
-                طوّرت واجهات التطبيق وربطتها عبر Flask بنماذج تنبؤ طوّرها فريق
-                مشروع التخرج.
-              </p>
-              <button
-                type="button"
-                class="feature-link work-action"
-                data-project="numoo"
-                aria-labelledby="numoo-case numoo-heading"
-              >
-                <span id="numoo-case" data-i18n="openCase"
-                  >افتح دراسة الحالة</span
-                ><span aria-hidden="true">↗</span>
-              </button>
-            </div>
-            <figure class="work-flow">
-              <figcaption data-i18n="flowCaption">
-                مسار التكامل · رسم توضيحي
-              </figcaption>
-              <ol aria-label="مسار التكامل" data-i18n-label="flowLabel">
-                <li>
-                  <b data-i18n="flowInterface">واجهة التطبيق</b
-                  ><span data-i18n="flowInput">استقبال المدخلات</span>
-                </li>
-                <li>
-                  <b lang="en">Flask</b
-                  ><span data-i18n="flowService">ربط الطلب بالمخرجات</span>
-                </li>
-                <li>
-                  <b data-i18n="flowModel">نماذج الفريق</b
-                  ><span data-i18n="flowOutput">إعادة النتيجة للعرض</span>
-                </li>
-              </ol>
-            </figure>
-          </article>
-          <div class="work-support reveal">
-            <article class="work-row" aria-labelledby="ncm-heading">
-              <div>
-                <p class="work-kicker" data-i18n="ncmContext">
-                  تدريب تعاوني · 2025
-                </p>
-                <h3 id="ncm-heading" data-i18n="ncmTitle">مراقبة الأنظمة</h3>
-                <p data-i18n="ncmFeatured">
-                  تدريب عملي في المركز الوطني للأرصاد على الحاويات والمقاييس
-                  ولوحات المتابعة والسجلات.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="feature-link work-action"
-                data-project="ncm"
-                aria-labelledby="ncm-case ncm-heading"
-              >
-                <span id="ncm-case" data-i18n="openCase">افتح دراسة الحالة</span
-                ><span aria-hidden="true">↗</span>
-              </button>
-            </article>
-            <article class="work-row" aria-labelledby="pathy-heading">
-              <div>
-                <p class="work-kicker" data-i18n="pathyContext">
-                  موقع منشور · 2026
-                </p>
-                <h3 id="pathy-heading" lang="en">Git × Pathy</h3>
-                <p data-i18n="pathyFeatured">
-                  موقع تعليمي منشور يوضّح سير العمل باستخدام Git وGitHub.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="feature-link work-action"
-                data-project="pathy"
-                aria-labelledby="pathy-case pathy-heading"
-              >
-                <span id="pathy-case" data-i18n="openCase"
-                  >افتح دراسة الحالة</span
-                ><span aria-hidden="true">↗</span>
-              </button>
-            </article>
-          </div>
-        </div>
-        <p>
+        <div class="studies"><article class="study" data-study="numoo">
+ <button type="button" class="cover" aria-labelledby="numoo-heading numoo-action" data-project="numoo"><canvas width="240" height="144" data-scene="numoo" aria-hidden="true"></canvas></button>
+ <div class="recap"><div class="meta"><span class="pair"><span lang="ar">مشروع تخرّج جماعي</span><span lang="en">Team capstone</span></span><time>2026</time></div>
+ <h3 id="numoo-heading"><span class="pair"><span lang="ar">نمو</span><span lang="en">Numoo</span></span><small><span class="pair"><span lang="ar">Numoo</span><span lang="en">نمو</span></span></small></h3><p><span class="pair"><span lang="ar">طوّرت واجهات نمو وربطتها عبر Flask بنماذج درّبها زملائي لتوقّع اتجاه الأسهم.</span><span lang="en">I built the web interfaces and Flask API that displayed stock direction predictions from models trained by my teammates.</span></span></p><bdi class="tech" lang="en">Python · Flask · REST API</bdi>
+ <div class="case-actions"><button type="button" class="feature-link read-study" data-project="numoo" aria-labelledby="numoo-action numoo-heading"><span id="numoo-action"><span class="pair"><span lang="ar">دراسة الحالة</span><span lang="en">Case study</span></span></span> <span aria-hidden="true">↗</span></button>
+ <a href="#lab-integrate" class="evidence-link"><span class="pair"><span lang="ar">تتبّع الطلب</span><span lang="en">Trace a request</span></span></a></div></div></article><article class="study" data-study="ncm">
+ <button type="button" class="cover" aria-labelledby="ncm-heading ncm-action" data-project="ncm"><canvas width="240" height="144" data-scene="ncm" aria-hidden="true"></canvas></button>
+ <div class="recap"><div class="meta"><span class="pair"><span lang="ar">تدريب تعاوني في جدة</span><span lang="en">IT co-op in Jeddah</span></span><time>2025</time></div>
+ <h3 id="ncm-heading"><span class="pair"><span lang="ar">المركز الوطني للأرصاد</span><span lang="en">National Center for Meteorology</span></span></h3><p><span class="pair"><span lang="ar">راقبت خدمات تعمل داخل حاويات Docker، وقارنت مقاييس الأداء بالسجلات لفهم تغيّر حالة الخدمة.</span><span lang="en">I monitored services running in Docker and compared metrics with logs to understand changes in service health.</span></span></p><bdi class="tech" lang="en">Prometheus · Grafana · Loki</bdi>
+ <div class="case-actions"><button type="button" class="feature-link read-study" data-project="ncm" aria-labelledby="ncm-action ncm-heading"><span id="ncm-action"><span class="pair"><span lang="ar">دراسة الحالة</span><span lang="en">Case study</span></span></span> <span aria-hidden="true">↗</span></button>
+ <a href="#lab-observe" class="evidence-link"><span class="pair"><span lang="ar">جرّب المراقبة</span><span lang="en">Explore monitoring</span></span></a></div></div></article><article class="study" data-study="pathy">
+ <button type="button" class="cover" aria-labelledby="pathy-heading pathy-action" data-project="pathy"><canvas width="240" height="144" data-scene="pathy" aria-hidden="true"></canvas></button>
+ <div class="recap"><div class="meta"><span class="pair"><span lang="ar">موقع تعليمي منشور</span><span lang="en">Published learning site</span></span><time>2026</time></div>
+ <h3 id="pathy-heading"><bdi lang="en">Git × Pathy</bdi></h3><p><span class="pair"><span lang="ar">طوّرت محتوى الموقع وواجهاته، وراجعت التغييرات عبر طلبات الدمج ثم نشرتها على GitHub Pages.</span><span lang="en">I updated the lessons and interface, used pull requests to review changes and published the site on GitHub Pages.</span></span></p><bdi class="tech" lang="en">Git · GitHub · HTML</bdi>
+ <div class="case-actions"><button type="button" class="feature-link read-study" data-project="pathy" aria-labelledby="pathy-action pathy-heading"><span id="pathy-action"><span class="pair"><span lang="ar">دراسة الحالة</span><span lang="en">Case study</span></span></span> <span aria-hidden="true">↗</span></button>
+ <a href="https://github.com/muathmalsulami/learn-git-with-pathy/" class="evidence-link"><span class="pair"><span lang="ar">شاهد الكود</span><span lang="en">View source</span></span></a></div></div></article></div><p>
           <a href="#atlas" class="atlas-jump" data-i18n="atlasLink"
             >استكشف أطلس المشاريع ↗</a
           >
