@@ -82,6 +82,7 @@ def stage_pages(output):
     for name in PAGES:
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / "assets", output / "assets")
+    shutil.copytree(ROOT / "nasab-lab", output / "nasab-lab")
     # The attribution link in the interface points to a browsable local page.
     (output / "BRAND_ASSETS.md").write_text(source("BRAND_ASSETS.md"), encoding="utf-8")
     (output / ".nojekyll").touch()

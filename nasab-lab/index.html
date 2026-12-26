@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NASAB Lab · نَسَب</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+<header><strong dir="ltr"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2256da"/><path d="M9 8V24M9 20C9 12 23 20 23 8" stroke="white" fill="none" stroke-width="2.4"/><g fill="white"><circle cx="9" cy="8" r="3"/><circle cx="23" cy="8" r="3"/><circle cx="9" cy="24" r="3"/></g></svg>NASAB Lab <span>نَسَب</span></strong><button id="language">English</button></header>
+<section class="hero">
+<div><small id="eyebrow"></small><h1 id="title"></h1><p id="intro"></p></div>
+<svg viewBox="0 0 390 210" aria-hidden="true" direction="ltr">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#ced9f0"/></pattern></defs>
+<rect width="390" height="210" fill="url(#dots)"/>
+<g fill="none" stroke="#7198ee" stroke-width="2"><path d="M57 28C166 28 120 105 205 105M57 79C145 79 152 105 205 105M57 131C145 131 152 105 205 105M57 182C166 182 120 105 205 105"/><path d="M205 105H291" stroke-dasharray="5 6"/></g>
+<g fill="white" stroke="#aec4f4"><circle cx="57" cy="28" r="19"/><circle cx="57" cy="79" r="19"/><circle cx="57" cy="131" r="19"/><circle cx="57" cy="182" r="19"/></g>
+<g text-anchor="middle" font-family="monospace" font-size="16" fill="#20428d"><text x="57" y="34">A</text><text x="57" y="85">B</text><text x="57" y="137">C</text><text x="57" y="188">D</text></g>
+<circle cx="215" cy="105" r="18" fill="#e2ebff"/><text x="215" y="112" font-size="20" text-anchor="middle" fill="#2256da">?</text>
+<rect x="290" y="56" width="74" height="88" rx="13" fill="#acc6ff"/><rect x="280" y="66" width="74" height="88" rx="13" fill="#2256da"/>
+<path d="M304 86L296 94L304 102M321 86L329 94L321 102M296 118H337M296 130H322" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg></section>
+<nav><button id="present"></button><button id="absent"></button><button id="clear"></button></nav>
+<div class="grid">
+<section class="card"><h2><i>01</i><span id="source"></span></h2><p id="help"></p>
+<div id="slots"></div><div id="fields"></div>
+<p id="limits"></p><button id="compare"></button><p id="error" role="alert"></p></section>
+<section class="card"><h2><i>02</i><span id="evidence"></span></h2><p id="hint"></p><div id="result" aria-live="polite"></div><div id="answer"></div></section>
+</div>
+<footer><h3 id="privacy"></h3><p id="notes"></p><p id="method"></p></footer>
+</main></body></html>
