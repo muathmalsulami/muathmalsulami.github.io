@@ -10,7 +10,7 @@ import shutil
 ROOT = Path(__file__).resolve().parent
 STYLES = ("styles.css", "atelier.css", "brand-polish.css", "projects.css", "skills.css")
 SCRIPTS = ("projects.js", "skills.js", "app.js", "atelier.js")
-PAGES = ("index.html", "professional-summary.html", "resume.html", *STYLES, *SCRIPTS)
+PAGES = ("index.html", "professional-summary.html", "resume.html", "nasab.html", *STYLES, *SCRIPTS)
 
 
 def source(name):
@@ -46,6 +46,8 @@ def build_standalone(output):
         )
     brand = "https://github.com/simple-icons/simple-icons"
     document = document.replace('href="BRAND_ASSETS.md"', f'href="{brand}"')
+    document = document.replace('href="nasab.html"', 'href="https://muathmalsulami.github.io/nasab.html"')
+    document = document.replace('href="resume.html"', 'href="https://muathmalsulami.github.io/resume.html"')
     summary = replace_assets(source("professional-summary.html"), assets)
     summary = re.sub(r'<a\s+href="index\.html"\s*>[^<]*</a\s*>', "", summary)
     summary_url = "data:text/html;charset=utf-8;base64," + base64.b64encode(summary.encode()).decode()

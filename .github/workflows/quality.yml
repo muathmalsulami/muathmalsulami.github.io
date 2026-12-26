@@ -1,0 +1,19 @@
+name: Portfolio quality checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 build.py --pages _site
+      - run: python3 qa/content-check.py _site
+      - run: node --check app.js && node --check skills.js
+      - run: npm install --prefix "$RUNNER_TEMP/portfolio-browser" playwright@1.62.1
+      - run: "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - run: NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node qa/nasab-browser-check.js
