@@ -572,7 +572,7 @@
 
 document.addEventListener('DOMContentLoaded',()=>{
 const root=document.querySelector('#journey'),frame=document.createElement('div');
-frame.className='ridge';root.append(frame);
+frame.className='ridge';root.append(frame);root.classList.add('ridge-ready');
 frame.innerHTML='<div class="skyline"><canvas aria-hidden="true"></canvas><div class="stops"><i class="trail"></i></div></div><div class="chapter"><span></span><section id="journeyDetail" aria-live="polite"></section><button></button></div>';
 const canvas=frame.querySelector('canvas'),ctx=canvas.getContext('2d'),nav=frame.querySelector('.stops'),detail=frame.querySelector('section'),next=frame.querySelector('.chapter button'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let current=0,en=0;
@@ -602,30 +602,31 @@ const entries=[
 ['الجامعة','Study','جامعة أم القرى · مكة','Umm Al-Qura University · Makkah','بدأت دراسة الذكاء الاصطناعي في جامعة أم القرى. تعرّفت خلال الدراسة على البرمجة وتحليل البيانات، ثم جمعت بينهما في مشروع التخرج.','I studied artificial intelligence, programming and data analysis at Umm Al-Qura University.'],
 ['التدريب','Co-op','المركز الوطني للأرصاد · جدة','National Center for Meteorology · Jeddah','من أبريل إلى يوليو 2025، تدربت على مراقبة الخدمات داخل الحاويات. استخدمت Grafana لقراءة المقاييس من Prometheus والسجلات من Loki.','From April to July 2025, I worked with containerized services and explored Prometheus metrics and Loki logs in Grafana.'],
 ['التخرّج','Degree','بكالوريوس الذكاء الاصطناعي بمرتبة الشرف الثانية','AI degree · Second Class Honors','تخرّجت في 28 يونيو 2026. في مشروع «نمو» طوّرت واجهات التطبيق وربطتها عبر Flask بنماذج توقّع اتجاه الأسهم التي درّبها زملائي.','I graduated on June 28, 2026. For Numoo, I built the UI and Flask API for my teammates’ forecasting models.'],
+['كاوست','KAUST','KAUST Academy · الذكاء الاصطناعي','KAUST Academy · Artificial Intelligence','بدأت الرحلة باللقاء التعريفي في أكتوبر 2026، ثم قُبلت رسميًا في نوفمبر. اجتزت المرحلة الأولى وتأهلت للمرحلة الثانية المقررة في يناير 2027.','My journey began at an October 2026 information session. I was formally accepted in November, passed Stage 1, and qualified for Stage 2 in January 2027.'],
 ['باثي','Pathy','من الفروع إلى النشر','From branches to deployment','طبّقت دورة العمل باستخدام Git وGitHub في مشروع باثي، من إنشاء الفروع ومراجعة التغييرات إلى نشر الموقع.','I used Git and GitHub to take Pathy from feature branches through review to a published site.'],
-['التطوير','Focus','ما أعمل عليه الآن','What I’m working on','أطوّر هذا الموقع بالعربية والإنجليزية وأحوّل تجاربي في ربط النماذج ومراقبة الأنظمة إلى أمثلة تفاعلية يمكنك تجربتها.','I’m building bilingual demos of model integration and service monitoring for this portfolio.']
+['نَسَب','NASAB','نشر الإصدار الأصلي لبحث نَسَب','NASAB original research release','نشرت المصدر الأصلي لبحث تحديد السلف المباشر للشيفرة البرمجية، مع توثيق منهج التقييم وحدوده. يمكنك استكشاف دراسة الحالة والتجربة في قسم الأعمال.','I published the original code-lineage research source, with evaluation methods and their limitations. Explore the case study and demonstration in selected work.']
 ];
 function show(i){
-current=i;const a=entries[i];nav.firstChild.style.transform='scaleX('+(i/4)+')';
+current=i;const a=entries[i];nav.firstChild.style.transform='scaleX('+(i/(entries.length-1))+')';
 nav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
-frame.querySelector('.chapter span').textContent='0'+(i+1)+' / 05';
+frame.querySelector('.chapter span').textContent=String(i+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');
 Array.from(detail.children).forEach((el,k)=>{el.setAttribute('aria-hidden',k!==i);el.style.visibility=k===i?'visible':'hidden'});
-next.textContent=i===4?(en?'Back to start':'العودة للبداية'):(en?'Next milestone →':'المحطة التالية ←');
+next.textContent=i===entries.length-1?(en?'Back to start':'العودة للبداية'):(en?'Next milestone →':'المحطة التالية ←');
 detail.getAnimations().forEach(a=>a.cancel());if(!reduce.matches)detail.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
 }
 function refresh(){
 en=+(document.documentElement.lang==='en');root.querySelector('h2').textContent=en?'My journey':'مسيرتي المهنية';
-root.querySelector('.section-head p').textContent=en?'Explore five milestones, starting in Makkah.':'اختر محطة من رحلتي التي بدأت في مكة.';
+root.querySelector('.section-head p').textContent=en?'Explore six milestones, starting in Makkah.':'اختر محطة من رحلتي التي بدأت في مكة.';
 detail.innerHTML=entries.map(a=>'<div><h3>'+a[2+en]+'</h3><p>'+a[4+en]+'</p></div>').join('');
-entries.forEach((a,i)=>{let b=nav.children[i+1]||document.createElement('button');b.innerHTML='<strong>'+(['2022','2025','2026','2026',en?'Now':'الآن'][i])+'</strong><i></i><small>'+a[en]+'</small>';b.onclick=()=>show(i);b.setAttribute('aria-controls','journeyDetail');if(!b.parentNode)nav.append(b)});show(current)}
+entries.forEach((a,i)=>{let b=nav.children[i+1]||document.createElement('button');b.innerHTML='<strong>'+(['2022','2025','2026',en?'Oct 26':'أكتـ 26','2026',en?'Dec 26':'ديسـ 26'][i])+'</strong><i></i><small>'+a[en]+'</small>';b.onclick=()=>show(i);b.setAttribute('aria-controls','journeyDetail');if(!b.parentNode)nav.append(b)});show(current)}
 nav.addEventListener('keydown',e=>{
 let k=current;
-if(e.key==='Home')k=0;else if(e.key==='End')k=4;
-else if(['ArrowLeft','ArrowRight'].includes(e.key))k=(current+5+((e.key==='ArrowRight')===Boolean(en)?1:-1))%5;
+if(e.key==='Home')k=0;else if(e.key==='End')k=entries.length-1;
+else if(['ArrowLeft','ArrowRight'].includes(e.key))k=(current+entries.length+((e.key==='ArrowRight')===Boolean(en)?1:-1))%entries.length;
 else return;
 e.preventDefault();show(k);nav.children[k+1].focus({preventScroll:true})
 });
-next.onclick=()=>show((current+1)%5);new MutationObserver(refresh).observe(document.querySelector('#journeyTrack'),{childList:true});refresh();
+next.onclick=()=>show((current+1)%entries.length);new MutationObserver(refresh).observe(document.querySelector('#journeyTrack'),{childList:true});refresh();
 });
 document.addEventListener('DOMContentLoaded',()=>{
 const $=s=>document.querySelector(s),root=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)'),en=()=>root.lang==='en';

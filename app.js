@@ -1,4 +1,4 @@
-/* MUATH — Signature Edition. All project status labels reflect context as of Nov 2026.
+/* MUATH — Signature Edition. All project status labels reflect context as of Dec 2026.
    No invented benchmarks, deployments, training ownership, or employer claims. */
 "use strict";
 const get = (id) => document.getElementById(id);
@@ -59,19 +59,22 @@ const translations = {
     heroName: "معاذ السلمي",
     heroRole: "تطوير البرمجيات · تكامل الذكاء الاصطناعي",
     heroLead:
-      "أطوّر واجهات الويب وأربطها بنماذج الذكاء الاصطناعي. تعلّمت مراقبة الأنظمة عمليًا خلال تدريبي في المركز الوطني للأرصاد.",
+      "أبني تطبيقات ويب وأربطها بالذكاء الاصطناعي، وأبحث في نَسَب البيانات البرمجية. أستند في عملي إلى التكامل والمراقبة والاختبار.",
     viewWork: "استكشف أعمالي",
     professionalSummary: "ملخصي المهني",
+    viewResume: "السيرة الذاتية (PDF)",
+    nasabCaseLabel: "افتح دراسة حالة نسب",
+    linkCase: "دراسة الحالة والتجربة",
     location: "مكة المكرمة، السعودية",
     railOne: "بكالوريوس الذكاء الاصطناعي",
     railOneSub: "جامعة أم القرى · 2026",
     railTwo: "تجربة عملية في المراقبة",
     railTwoSub: "المركز الوطني للأرصاد · 2025",
     railThree: "مشاريع وتكامل برمجي",
-    railThreeSub: "Numoo · Flask · GitHub",
+    railThreeSub: "NASAB · Numoo · Python",
     featuredTitle: "أعمال مختارة",
     featuredIntro:
-      "مشروع تخرج جماعي، وتدريب في مراقبة الأنظمة، وموقع تعليمي منشور.",
+      "بحث ذكاء اصطناعي منشور، ومشروع تخرج جماعي، وتدريب في مراقبة الأنظمة، وموقع تعليمي.",
     visualConcept: "تمثيل بصري توضيحي",
     statusCompleted: "مكتمل",
     statusPublished: "منشور",
@@ -186,19 +189,22 @@ const translations = {
     heroName: "Muath Alsulami",
     heroRole: "Software development · AI integration",
     heroLead:
-      "I build web interfaces and integrate AI models. My co-op at the National Center for Meteorology focused on monitoring services.",
+      "I build web applications, integrate AI models and research code lineage. My work draws on software integration, systems observability and testing.",
     viewWork: "Selected work",
     professionalSummary: "Professional summary",
+    viewResume: "View résumé (PDF)",
+    nasabCaseLabel: "View NASAB case study",
+    linkCase: "Case study and demonstration",
     location: "Makkah, Saudi Arabia",
     railOne: "B.Sc. Artificial Intelligence",
     railOneSub: "Umm Al-Qura University · 2026",
     railTwo: "Hands-on monitoring experience",
     railTwoSub: "National Center for Meteorology · 2025",
     railThree: "Software and integration",
-    railThreeSub: "Numoo · Flask · GitHub",
+    railThreeSub: "NASAB · Numoo · Python",
     featuredTitle: "Selected work",
     featuredIntro:
-      "A team capstone, a systems observability co-op, and a published learning project.",
+      "Published AI research, a team capstone, a systems observability co-op, and a learning project.",
     visualConcept: "Conceptual illustration",
     statusCompleted: "Completed",
     statusPublished: "Published",
@@ -266,6 +272,16 @@ const translations = {
   },
 };
 const projects = [
+  {
+    id: "nasab", state: "complete", year: "2026",
+    title: ["نَسَب | NASAB", "NASAB | Code lineage"],
+    short: ["بحث مستقل لتحديد السلف المباشر للشفرة مع احتمال غيابه وبأدلة محدودة.", "Independent code-lineage research for direct-parent attribution under limited evidence, including absent-parent cases."],
+    role: ["طوّرت مسار المقارنة والتقييم ووثّقت إصدارًا عامًا للبحث الأصلي واختباراته.", "Developed the evidence comparison and evaluation workflow and documented the original public research release and its tests."],
+    outcome: ["89.25% Precision عند 35% Recall على مجموعة التطوير التاريخية (16,028 حالة).", "89.25% precision at 35% recall on the historical development panel (16,028 cases)."],
+    limit: ["هذه ليست دقة كلية أو تحققًا مستقلًا. التشابه لا يثبت النسب؛ البيانات والأوزان غير منشورة.", "Not overall accuracy or independent validation. Similarity alone does not certify ancestry; data and weights are unpublished."],
+    tags: ["Python", "ML", "Code lineage", "نسب", "Evaluation"],
+    links: [["case", "https://muathmalsulami.github.io/nasab.html"], ["repo", "https://github.com/muathmalsulami/NASAB"]],
+  },
   {
     id: "numoo",
     state: "complete",
@@ -337,7 +353,7 @@ const projects = [
     ],
     tags: ["Git", "GitHub", "HTML", "Web"],
     links: [
-      ["live", "https://muathmalsulami.github.io/#home"],
+      ["live", "https://muathmalsulami.github.io/learn-git-with-pathy/"],
       ["repo", "https://github.com/muathmalsulami/learn-git-with-pathy/"],
     ],
   },
@@ -355,15 +371,15 @@ const projects = [
       "Iterative design direction, content verification and bilingual website development.",
     ],
     outcome: [
-      "هذه النسخة قابلة للتشغيل محليًا ومهيأة للنشر بعد التدقيق النهائي.",
-      "This version can run locally and is packaged for review before publication.",
+      "موقع عام منشور على GitHub Pages مع مصدر قابل للفحص؛ أواصل تحسينه.",
+      "Published on GitHub Pages with inspectable source; improvements continue.",
     ],
     limit: [
       "الهوية النهائية للشعار واختبارات Safari والقياسات الحقلية لم تُعتمد بعد.",
       "Final logo, real-device Safari testing and field performance measurements are not yet finalized.",
     ],
     tags: ["Design", "Motion", "RTL", "Accessibility"],
-    links: [],
+    links: [["live", "https://muathmalsulami.github.io/"], ["repo", "https://github.com/muathmalsulami/muathmalsulami.github.io"]],
   },
   {
     id: "fas7a",
@@ -804,6 +820,11 @@ const milestones = [
     ],
   },
   {
+    when: "10/2026",
+    title: ["KAUST Academy – الذكاء الاصطناعي", "KAUST Academy – Artificial Intelligence"],
+    text: ["بدأت الرحلة عبر اللقاء التعريفي في أكتوبر 2026، وقُبلت رسميًا في نوفمبر. اجتزت المرحلة الأولى وتأهلت للمرحلة الثانية المقررة في يناير 2027.", "The journey began with an October 2026 information session; formal acceptance followed in November. I passed Stage 1 and qualified for Stage 2, scheduled for January 2027."],
+  },
+  {
     when: "2026",
     title: ["نشر موقع Pathy", "Pathy project published"],
     text: [
@@ -812,12 +833,9 @@ const milestones = [
     ],
   },
   {
-    when: "NOW",
-    title: ["أبحاث وهوية شخصية متطورة", "Research and evolving identity"],
-    text: [
-      "تطوير أفكار بحثية وموقع شخصي، مع تمييز مراحل التنفيذ.",
-      "Developing research ideas and a portfolio while clearly labeling their stage.",
-    ],
+    when: "12/2026",
+    title: ["إصدار بحث نَسَب", "NASAB public research release"],
+    text: ["نشرت المصدر الأصلي لبحث نسب الشيفرة البرمجية مع توثيق منهج التقييم وحدود النتائج.", "Published the original code-lineage research source, documenting evaluation methodology and limitations."],
   },
 ];
 const stageDetails = {
@@ -1046,6 +1064,10 @@ function applyTheme(next) {
   } catch {}
 }
 const caseDetails = {
+  nasab: {
+    ar: ["اختيار السلف المباشر المحتمل عند وجود أربعة مراجع مجهولة واحتمال غياب السلف الحقيقي.", "تحقق مستقل بفصل عائلات المستودعات وإعادة قياس النتائج."],
+    en: ["Direct-parent attribution with four anonymous candidates, where the true parent may be absent.", "Independent family-disjoint validation and renewed measurement."],
+  },
   numoo: {
     ar: [
       "احتاج مشروع التخرج إلى واجهة تُدخل البيانات وتعرض مخرجات نماذج الفريق للتنبؤ باتجاه الأسهم.",
@@ -1116,7 +1138,7 @@ function openCase(id, opener) {
         ? t("linkGitHub")
         : type === "blog"
           ? t("linkBlog")
-          : t("linkProject")) + " ↗";
+          : type === "case" ? t("linkCase") : t("linkProject")) + " ↗";
     get("modalLinks").appendChild(a);
   }
   const labMode = { numoo: "integrate", ncm: "observe" }[id];

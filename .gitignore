@@ -4,3 +4,5 @@ __pycache__/
 .playwright-cli/
 .DS_Store
 Thumbs.db
+
+qa-new-*.png

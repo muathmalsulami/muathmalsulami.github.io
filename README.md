@@ -1,6 +1,6 @@
 # Muath Alsulami
 
-Muath Alsulami’s bilingual portfolio for software development, Flask integration, and systems observability. The homepage introduces Muath and his visual identity, leads with Numoo, NCM, and Git × Pathy, and labels the stage of each project in the atlas.
+Muath Alsulami’s bilingual portfolio for software development, Flask integration, and systems observability. The homepage introduces Muath and his visual identity, leads with NASAB, Numoo, NCM, and Git × Pathy, and labels the stage of each project in the atlas.
 
 ## Run locally
 
@@ -21,6 +21,8 @@ Open [the local homepage](http://127.0.0.1:8766/). The site uses HTML, CSS, and 
 | `atelier.js` | Hero scene, lab simulations, and quick search |
 | `styles.css`, `atelier.css`, `brand-polish.css` | Base layout, interactive scenes, and component treatment |
 | `professional-summary.html` | Printable professional summary |
+| `nasab.html` | Bilingual NASAB case study and synthetic lineage demonstration |
+| `resume.html` | Stable résumé PDF entry point |
 | `assets/` | Approved identity imagery, educational artwork, and skill marks |
 
 Ctrl/⌘+K opens search. The scene controls access Real, Pixel, and Proof. The URL `?case=numoo` opens a case by ID. Section links use hashes, such as `#work`. Test Arabic and English and the light and dark appearance after editing. Update `PROJECT_CONTENT_AUDIT.md` when the evidence for a project changes.

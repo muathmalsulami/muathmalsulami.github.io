@@ -791,3 +791,24 @@ html[lang="en"] .study h3 small {
     font-size: 1.28rem;
   }
 }
+
+/* NASAB is an independently published research case, not a production claim. */
+#work .nasab-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch;border:1px solid #65cdba55;border-radius:22px;background:linear-gradient(135deg,#132b33,#172439 60%,#201e39);color:#effaf6;overflow:hidden;margin-block-end:clamp(22px,3vw,46px)}
+#work .nasab-copy{padding:clamp(20px,3.5vw,48px);min-width:0;align-self:center}
+#work .nasab-kicker{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a6e5d8;font-size:.8rem;letter-spacing:.01em;margin:0 0 17px}
+#work .nasab-kicker time{font:500 .78rem var(--font-en);direction:ltr}
+#work .nasab-copy h3{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:15px;margin:0 0 12px;font-size:clamp(2.4rem,4.8vw,4.5rem);line-height:1.1;color:#f0faf7}
+#work .nasab-copy h3 span{font:600 clamp(1.25rem,2.8vw,2.1rem) var(--font-en);letter-spacing:.12em;color:#a9dbd7}
+#work .nasab-description{font-size:clamp(.95rem,1.35vw,1.11rem);line-height:1.75;color:#e1e7ec;margin:0 0 19px;max-width:48ch}
+#work .nasab-stat{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;border-block-start:1px solid #70cbb940;padding-block-start:15px}
+#work .nasab-stat strong{font:650 clamp(2rem,3.2vw,2.9rem) var(--font-en);letter-spacing:-.045em;color:#85e1cd;line-height:1.16}
+#work .nasab-stat>span{font-size:.83rem;color:#d5e8e5;line-height:1.6}
+#work .nasab-note{font-size:.79rem;line-height:1.65;color:#c0ccd6;margin:8px 0 0}
+#work .nasab-actions{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap;margin-block-start:20px}
+#work .nasab-actions a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#c6f6e8;text-underline-offset:4px;font-weight:650;font-size:.91rem}
+#work .nasab-actions a.nasab-primary{padding:10px 14px;background:#8fe4cc;border-radius:9px;color:#122d35;text-decoration:none}
+#work .nasab-actions a.nasab-primary:hover{background:#d0f9e9}
+#work .nasab-art{display:grid;place-items:center;min-width:0;align-self:stretch;padding:clamp(0px,2vw,26px);background:linear-gradient(115deg,#121f31,#122d3b)}
+#work .nasab-art img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px}
+#work .nasab-art:focus-visible{outline-offset:-5px;outline-color:#a4f3dc}
+@media(max-width:900px){#work .nasab-feature{grid-template-columns:1fr}#work .nasab-art{grid-row:1;padding:0}#work .nasab-art img{border-radius:0;max-height:none}#work .nasab-copy{padding:clamp(17px,5vw,32px)}}
